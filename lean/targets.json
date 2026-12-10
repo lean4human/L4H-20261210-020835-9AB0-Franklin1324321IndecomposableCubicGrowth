@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-020835-9AB0-Franklin1324321IndecomposableCubicGrowth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a_n=|S_n^{\\ast}(132,4321)|$ be the number of permutations of length $n$ that avoid both $132$ and $4321$ and are indecomposable under the direct sum. Does $a_n$ grow on the order of $n^3$?\n\nMore precisely, do there exist positive real numbers $c,C$ and a positive integer $N$ for which the following bounds hold for every integer $n\\ge N$?\n$$\nc n^3\\le a_n\\le C n^3.\n$$",
+          "title": "Does the count of sum-indecomposable 132- and 4321-avoiders grow cubically?",
+          "value": "This asks for the polynomial growth order of the indecomposable members of a fixed permutation avoidance class, counted by length."
+        },
+        "zh": {
+          "statement": "令 $a_n=|S_n^{\\ast}(132,4321)|$ 为长度为 $n$、同时避免 $132$ 与 $4321$ 且直和不可分的置换数。$a_n$ 是否按 $n^3$ 的量级增长？\n\n具体而言，是否存在正实数 $c,C$ 和正整数 $N$，使下列不等式对每个整数 $n\\ge N$ 都成立？\n$$\nc n^3\\le a_n\\le C n^3.\n$$",
+          "title": "直和不可分的 132 与 4321 避免置换按长度计数是否呈三次增长？",
+          "value": "本题考察固定模式避免类中直和不可分置换的数量随置换长度增长的多项式量级。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Atli Fannar Franklín"
+        ],
+        "locator": "§1, printed and PDF p. 2, lines 100–103 of the fixed text. Franklín writes that “experimental results suggest” that $S_n^{\\ast}(132,4321)$ “grows like” $n^3$. The notation is defined on p. 2, lines 74–78, and the direct sum on p. 1, lines 29–37.",
+        "path": "README.md",
+        "prior_credit": "Franklín reports the experimental evidence for cubic growth in §1. In the same paragraph he credits Albert, Bean, Claesson, Nadeau, Pantone and Úlfarsson [1] with quartic growth for the class of all length-indexed avoiders of the two patterns.",
+        "revision": "f1b18f32a24e9ca4199b4be68d086b75660c26da",
+        "sha256": "139309a2b2882ca60cbdabe0dd9576aed1d254d98fca47f9d8eb0c84818e366c"
+      },
+      "state": "preparing",
+      "target_digest": "d770caac613f8b589a4697fcb4e1ec05aa84bc62363a88d9e620cb08ce696fec"
+    }
+  }
 }
