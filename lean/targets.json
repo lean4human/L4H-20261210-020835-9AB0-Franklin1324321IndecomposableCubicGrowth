@@ -24,6 +24,30 @@
           "value": "本题考察固定模式避免类中直和不可分置换的数量随置换长度增长的多项式量级。"
         }
       },
+      "review": {
+        "boundary_cases": "The cut is proper and nonempty on both sides. Short lengths may make an individual avoidance test automatic. The lower bound on the cutoff keeps zero length outside the growth claim.",
+        "correspondence": {
+          "conclusion": "The count lies between positive multiples of the cube of the length for every length at least the cutoff. The registered truth direction is this positive proposition.",
+          "correspondence": "Index and value shifts by one identify the two one-line conventions. The two forbidden subsequences, initial block test, finite subtype cardinality and eventual inequalities align with the frozen wording.",
+          "definitions": "The starred class consists of permutations avoiding both classical patterns and indecomposable under the direct sum of two nonempty permutations.",
+          "hypotheses": "The conditions use both classical avoidance tests, every proper nonempty cut, positive real constants and a positive natural cutoff.",
+          "reviewer": "site-review--1YqgBC1ZcqygRK6tPUXfN-COH0_qm-IZeULNVzN8Fw",
+          "scope": "This formalization records the cubic growth order as an open question drawn from the experimental wording. It makes the quantified order claim explicit and assigns no limiting coefficient.",
+          "source_statement": "Section 1 of arXiv:2410.07467v4 reports experimental evidence for cubic growth in the length-indexed starred class of 132 and 4321 avoiders."
+        },
+        "dependencies": "The frozen target uses Mathlib for finite permutations, natural cardinality and real arithmetic. It states the proof obligation using its own definitions of both avoidance tests and of direct-sum indecomposability.",
+        "domains": "Permutations are bijections of a finite initial segment at a fixed natural length. Length and the cutoff use natural numbers, with constants and asymptotic comparisons over the reals.",
+        "evidence": {
+          "audit_sha256": "0137f2dd47204b2151f788df77421aa294e444c0b658eef254800993ea2e35b1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6fc35d937eb22d2edd6f10a7c68261b6028c1d882d78540d52b2b9bc9539d5c2"
+        },
+        "nonvacuity": "One admissible permutation at every positive length starts with its largest value and continues in increasing order. Every proper prefix then misses the invariance condition. The growth statements still impose both bounds on infinitely many lengths.",
+        "preparer": "site-publication-f1b18f32a24e9ca4199b4be68d086b75660c26da",
+        "reviewer": "site-review--1YqgBC1ZcqygRK6tPUXfN-COH0_qm-IZeULNVzN8Fw",
+        "source_sha256": "139309a2b2882ca60cbdabe0dd9576aed1d254d98fca47f9d8eb0c84818e366c",
+        "target_digest": "d770caac613f8b589a4697fcb4e1ec05aa84bc62363a88d9e620cb08ce696fec"
+      },
       "source": {
         "authors": [
           "Atli Fannar Franklín"
@@ -34,7 +58,7 @@
         "revision": "f1b18f32a24e9ca4199b4be68d086b75660c26da",
         "sha256": "139309a2b2882ca60cbdabe0dd9576aed1d254d98fca47f9d8eb0c84818e366c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d770caac613f8b589a4697fcb4e1ec05aa84bc62363a88d9e620cb08ce696fec"
     }
   }
