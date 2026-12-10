@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The count is defined on natural lengths. The positive cutoff in the growth claim keeps the length-zero convention outside both inequalities.",
+      "clause": "length-indexed-count",
+      "conclusion": "Nat.card of this subtype is precisely the cardinality denoted by a_n in the frozen statement and by the size of the starred class in the paper.",
+      "definitions": "Adding one to positions and values identifies Equiv.Perm (Fin n) with bijections of the set consisting of the integers 1 through n.",
+      "dependencies": "The count uses the finite permutation type on Fin n, the three frozen membership predicates and Mathlib Nat.card.",
+      "hypotheses": "Membership requires direct-sum indecomposability and simultaneous classical avoidance of both the pattern 132 and the pattern 4321.",
+      "nonvacuity": "For every positive n the permutation beginning with n and followed by the increasing sequence from 1 through n minus one belongs to the class.",
+      "quantifiers": "The parameter n fixes the length of each permutation before the cardinality is taken. Each permutation in the subtype contributes one element.",
+      "scope_and_credit": "Franklín defines the length-indexed starred class in Section 1 on page 2. Albert and coauthors are credited with quartic growth for the full class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n below three there cannot be three strictly increasing positions. At n equal to three the one-line permutation 132 fails avoidance.",
+      "clause": "classical-132-avoidance",
+      "conclusion": "The frozen Avoids132 predicate holds exactly when the permutation contains no subsequence of relative order 132.",
+      "definitions": "The displayed comparisons give relative ranks one, three, two in position order, exactly the classical pattern 132.",
+      "dependencies": "The test uses the strict order of Fin n and evaluation of the permutation at the selected positions.",
+      "hypotheses": "Strict inequalities make the positions distinct and allow gaps between positions. The values are distinct because the map is a permutation.",
+      "nonvacuity": "The cyclic rotation starting with n has an increasing tail. A subsequence starting at its first entry begins with its largest value, so it avoids 132.",
+      "quantifiers": "Lean denies an existential witness consisting of three positions of Fin n in strictly increasing order, for each permutation under consideration.",
+      "scope_and_credit": "Franklín recalls classical avoidance via order-isomorphic subsequences in Section 1 on pages 1 and 2, referring to Bevan for the notation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lengths below four rule out witnesses by cardinality. The decreasing permutation of length four supplies a witness at the first possible length.",
+      "clause": "classical-4321-avoidance",
+      "conclusion": "The frozen Avoids4321 predicate excludes precisely the subsequences of length four whose relative ranks are four, three, two, one.",
+      "definitions": "Reading the Lean inequalities from the last value to the first gives the same strictly decreasing subsequence as the displayed greater-than signs.",
+      "dependencies": "The match uses the strict order of Fin n and reverses the written value comparisons from greater-than to less-than.",
+      "hypotheses": "Each of the four positions must belong to the same permutation, and strict ordering permits a subsequence with gaps.",
+      "nonvacuity": "The rotation beginning with n and followed by the increasing tail has decreasing subsequences of length at most two.",
+      "quantifiers": "Lean denies an existential witness consisting of four strictly increasing positions of Fin n for each permutation being tested.",
+      "scope_and_credit": "Section 1 gives the classical avoidance convention and the later experimental sentence names 4321 as the second forbidden pattern.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cut bounds exclude empty factors. Length one has no admissible cut, and the growth target quantifies only positive lengths.",
+      "clause": "direct-sum-indecomposability",
+      "conclusion": "An invariant proper prefix is equivalent to a decomposition by the paper’s direct sum. The frozen negation therefore expresses direct-sum indecomposability.",
+      "definitions": "The image of a prefix of size k under a bijection also has k elements. Containment in the first k values thus forces equality with that value set.",
+      "dependencies": "Equiv.Perm supplies injectivity for the cardinality comparison, and its surjectivity puts all remaining values in the complementary suffix.",
+      "hypotheses": "Both resulting blocks are nonempty. If the prefix has exactly the first k values, the remaining block has the complementary values and can be shifted down by k.",
+      "nonvacuity": "For n greater than one, a permutation starting with the largest value fails the prefix-invariance test at every admissible cut.",
+      "quantifiers": "Lean denies the existence of a natural cut strictly between zero and n whose first k positions all map to values below k.",
+      "scope_and_credit": "Franklín states the direct sum and indecomposability definitions on page 1, crediting Lentin and Comtet for the decomposition convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality N ≤ n includes the threshold itself. Increasing a finite positive threshold only removes finitely many lengths from consideration.",
+      "clause": "eventual-quantifiers",
+      "conclusion": "The target requires both bounds uniformly for every sufficiently large length and fixes the positive proposition for a possible proof or disproof.",
+      "definitions": "The factors c and C are positive real numbers. An integer N strictly above zero is represented equivalently by a positive natural number.",
+      "dependencies": "The clause uses the real ordered field for the constants and the standard ordered natural numbers for the length and cutoff.",
+      "hypotheses": "Lean expressly requires positivity of the two constants and the cutoff. The implication admits exactly the integers at least N, all of which are natural.",
+      "nonvacuity": "Every natural cutoff has infinitely many lengths above it, and a positive lower coefficient gives a positive lower requirement on every such length.",
+      "quantifiers": "Two fixed real constants and a fixed natural threshold are chosen once, before quantifying over lengths at or above that threshold.",
+      "scope_and_credit": "The frozen statement makes the eventual quantifiers explicit for Franklín’s experimental growth-order suggestion in Section 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both inequalities are non-strict, including equality of the count with either bound, and apply beginning at the positive cutoff N.",
+      "clause": "cubic-two-sided-bounds",
+      "conclusion": "The exact chain in the README becomes a conjunction of a cubic lower bound and cubic upper bound, expressing that a_n has order Theta(n cubed).",
+      "definitions": "The exponent is three and both the length and its cardinality count are cast from natural numbers into the reals for the inequalities.",
+      "dependencies": "The inequalities depend on the frozen length-indexed cardinality and use multiplication, powers, coercions and the real order.",
+      "hypotheses": "The constants and cutoff satisfy the preceding positivity clauses, so n cubed is positive throughout the range of the inequalities.",
+      "nonvacuity": "The quantified lower bound requires a positive quotient on the infinite tail and the upper bound requires that quotient to stay bounded.",
+      "quantifiers": "At each admitted length n, the same existentially chosen factors c and C bound the count on both sides of the conjunction.",
+      "scope_and_credit": "The working precision is cubic order, as indicated by the growth-rate comparison in Franklín’s paragraph. The separate 321 and 1342 suggestion gives an explicit factor of one sixth.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6fc35d937eb22d2edd6f10a7c68261b6028c1d882d78540d52b2b9bc9539d5c2",
+  "repository": "lean4human/L4H-20261210-020835-9AB0-Franklin1324321IndecomposableCubicGrowth",
+  "reviewer_operation": "site-review--1YqgBC1ZcqygRK6tPUXfN-COH0_qm-IZeULNVzN8Fw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README defines a length-indexed count, gives the two classical avoidance tests and the proper-prefix test for direct-sum indecomposability, and asks for positive constants and a positive cutoff giving two cubic bounds on every admitted length. The six clauses cover that entire positive proposition. The paper defines the counted class on page 2 and reports an experimental suggestion of cubic growth on the same page. The adjacent fixed-inversion conjectures and the separate length suggestion for 321 and 1342 have their own source coordinates. The frozen proof route accepts either a proof of the positive proposition or a proof of its negation.",
+  "source_digest": "139309a2b2882ca60cbdabe0dd9576aed1d254d98fca47f9d8eb0c84818e366c",
+  "target_id": "proposition"
+}

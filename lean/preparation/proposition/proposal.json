@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a_n=|S_n^{\\ast}(132,4321)|$ be the number of permutations of length $n$ that avoid both $132$ and $4321$ and are indecomposable under the direct sum.",
+      "id": "length-indexed-count",
+      "lean_fragment": "noncomputable def Franklin1324321.count (n : ℕ) : ℕ :=\n  Nat.card {π : Equiv.Perm (Fin n) //\n    Franklin1324321.SumIndecomposable π ∧\n      Franklin1324321.Avoids132 π ∧ Franklin1324321.Avoids4321 π}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It avoids the classical pattern $132$ if there are no $i<j<k$ with $\\pi_i<\\pi_k<\\pi_j$",
+      "id": "classical-132-avoidance",
+      "lean_fragment": "def Franklin1324321.Avoids132 {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ¬ ∃ i j k : Fin n, i < j ∧ j < k ∧ π i < π k ∧ π k < π j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "it avoids $4321$ if there are no $i<j<k<\\ell$ with $\\pi_i>\\pi_j>\\pi_k>\\pi_\\ell$",
+      "id": "classical-4321-avoidance",
+      "lean_fragment": "def Franklin1324321.Avoids4321 {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ¬ ∃ i j k l : Fin n,\n    i < j ∧ j < k ∧ k < l ∧ π l < π k ∧ π k < π j ∧ π j < π i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation is sum-indecomposable if it cannot be expressed as a direct sum of two nonempty permutations. Equivalently, there is no $k$ with $1\\le k<n$ for which $\\{\\pi_1,\\ldots,\\pi_k\\}=\\{1,\\ldots,k\\}$.",
+      "id": "direct-sum-indecomposability",
+      "lean_fragment": "def Franklin1324321.SumIndecomposable {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ¬ ∃ k : ℕ, 0 < k ∧ k < n ∧\n    ∀ i : Fin n, i.val < k → (π i).val < k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "More precisely, do there exist positive real numbers $c,C$ and a positive integer $N$ for which the following bounds hold for every integer $n\\ge N$?",
+      "id": "eventual-quantifiers",
+      "lean_fragment": "  ∃ (c C : ℝ) (N : ℕ), 0 < c ∧ 0 < C ∧ 0 < N ∧\n    ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nc n^3\\le a_n\\le C n^3.\n$$",
+      "id": "cubic-two-sided-bounds",
+      "lean_fragment": "      c * (n : ℝ) ^ 3 ≤ (Franklin1324321.count n : ℝ) ∧\n        (Franklin1324321.count n : ℝ) ≤ C * (n : ℝ) ^ 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f1b18f32a24e9ca4199b4be68d086b75660c26da",
+  "reading": {
+    "en": {
+      "contribution": "Establish or refute the existence of uniform positive cubic lower and upper bounds for the number of direct-sum indecomposable avoiders at every sufficiently large length.",
+      "credit": "Atli Fannar Franklín reports the experimental cubic-growth suggestion in the 2025 version of the paper and credits Albert, Bean, Claesson, Nadeau, Pantone and Úlfarsson with quartic growth for the full avoidance class.",
+      "motivation": "Franklín compares the growth by length of all avoiders with that of direct-sum indecomposable avoiders for the patterns 132 and 4321.",
+      "statement": "Let $a_n=|S_n^{\\ast}(132,4321)|$ be the number of permutations of length $n$ that avoid both $132$ and $4321$ and are indecomposable under the direct sum. Does $a_n$ grow on the order of $n^3$?\n\nMore precisely, do there exist positive real numbers $c,C$ and a positive integer $N$ for which the following bounds hold for every integer $n\\ge N$?\n$$\nc n^3\\le a_n\\le C n^3.\n$$",
+      "title": "Does the count of sum-indecomposable 132- and 4321-avoiders grow cubically?"
+    },
+    "zh": {
+      "contribution": "证明或否证存在一组固定的正实常数，使对充分大的每个长度，直和不可分的同时避免置换数都有三次下界和三次上界。",
+      "credit": "Atli Fannar Franklín 在 2025 年版论文中报告实验提示的三次增长，并将全体同时避免置换的四次增长归功于 Albert、Bean、Claesson、Nadeau、Pantone 与 Úlfarsson。",
+      "motivation": "Franklín 在同一段比较了按长度计数的全体 132 与 4321 避免置换，以及其中直和不可分置换的增长量级。",
+      "statement": "令 $a_n=|S_n^{\\ast}(132,4321)|$ 为长度为 $n$、同时避免 $132$ 与 $4321$ 且直和不可分的置换数。$a_n$ 是否按 $n^3$ 的量级增长？\n\n具体而言，是否存在正实数 $c,C$ 和正整数 $N$，使下列不等式对每个整数 $n\\ge N$ 都成立？\n$$\nc n^3\\le a_n\\le C n^3.\n$$",
+      "title": "直和不可分的 132 与 4321 避免置换按长度计数是否呈三次增长？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-020835-9AB0-Franklin1324321IndecomposableCubicGrowth",
+  "review_scope": {
+    "boundary_cases": "The cut is proper and nonempty on both sides. Short lengths may make an individual avoidance test automatic. The lower bound on the cutoff keeps zero length outside the growth claim.",
+    "correspondence": {
+      "conclusion": "The count lies between positive multiples of the cube of the length for every length at least the cutoff. The registered truth direction is this positive proposition.",
+      "correspondence": "Index and value shifts by one identify the two one-line conventions. The two forbidden subsequences, initial block test, finite subtype cardinality and eventual inequalities align with the frozen wording.",
+      "definitions": "The starred class consists of permutations avoiding both classical patterns and indecomposable under the direct sum of two nonempty permutations.",
+      "hypotheses": "The conditions use both classical avoidance tests, every proper nonempty cut, positive real constants and a positive natural cutoff.",
+      "reviewer": "site-review--1YqgBC1ZcqygRK6tPUXfN-COH0_qm-IZeULNVzN8Fw",
+      "scope": "This formalization records the cubic growth order as an open question drawn from the experimental wording. It makes the quantified order claim explicit and assigns no limiting coefficient.",
+      "source_statement": "Section 1 of arXiv:2410.07467v4 reports experimental evidence for cubic growth in the length-indexed starred class of 132 and 4321 avoiders."
+    },
+    "dependencies": "The frozen target uses Mathlib for finite permutations, natural cardinality and real arithmetic. It states the proof obligation using its own definitions of both avoidance tests and of direct-sum indecomposability.",
+    "domains": "Permutations are bijections of a finite initial segment at a fixed natural length. Length and the cutoff use natural numbers, with constants and asymptotic comparisons over the reals.",
+    "nonvacuity": "One admissible permutation at every positive length starts with its largest value and continues in increasing order. Every proper prefix then misses the invariance condition. The growth statements still impose both bounds on infinitely many lengths.",
+    "preparer": "site-publication-f1b18f32a24e9ca4199b4be68d086b75660c26da",
+    "reviewer": "site-review--1YqgBC1ZcqygRK6tPUXfN-COH0_qm-IZeULNVzN8Fw",
+    "source_sha256": "139309a2b2882ca60cbdabe0dd9576aed1d254d98fca47f9d8eb0c84818e366c",
+    "target_digest": "d770caac613f8b589a4697fcb4e1ec05aa84bc62363a88d9e620cb08ce696fec"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Atli Fannar Franklín"
+    ],
+    "locator": "§1, printed and PDF p. 2, lines 100–103 of the fixed text. Franklín writes that “experimental results suggest” that $S_n^{\\ast}(132,4321)$ “grows like” $n^3$. The notation is defined on p. 2, lines 74–78, and the direct sum on p. 1, lines 29–37.",
+    "path": "README.md",
+    "prior_credit": "Franklín reports the experimental evidence for cubic growth in §1. In the same paragraph he credits Albert, Bean, Claesson, Nadeau, Pantone and Úlfarsson [1] with quartic growth for the class of all length-indexed avoiders of the two patterns.",
+    "revision": "f1b18f32a24e9ca4199b4be68d086b75660c26da",
+    "sha256": "139309a2b2882ca60cbdabe0dd9576aed1d254d98fca47f9d8eb0c84818e366c"
+  },
+  "source_digest": "139309a2b2882ca60cbdabe0dd9576aed1d254d98fca47f9d8eb0c84818e366c",
+  "sources": {
+    "README.md": {
+      "sha256": "139309a2b2882ca60cbdabe0dd9576aed1d254d98fca47f9d8eb0c84818e366c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Avoidance of the classical pattern 132. -/\ndef Franklin1324321.Avoids132 {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ¬ ∃ i j k : Fin n, i < j ∧ j < k ∧ π i < π k ∧ π k < π j\n\n/-- Avoidance of the classical pattern 4321. -/\ndef Franklin1324321.Avoids4321 {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ¬ ∃ i j k l : Fin n,\n    i < j ∧ j < k ∧ k < l ∧ π l < π k ∧ π k < π j ∧ π j < π i\n\n/-- No proper nonempty initial block is mapped to itself. -/\ndef Franklin1324321.SumIndecomposable {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ¬ ∃ k : ℕ, 0 < k ∧ k < n ∧\n    ∀ i : Fin n, i.val < k → (π i).val < k\n\n/-- The paper's length-indexed cardinality, using zero-based positions and values. -/\nnoncomputable def Franklin1324321.count (n : ℕ) : ℕ :=\n  Nat.card {π : Equiv.Perm (Fin n) //\n    Franklin1324321.SumIndecomposable π ∧\n      Franklin1324321.Avoids132 π ∧ Franklin1324321.Avoids4321 π}\n\n/-- Cubic order of growth for the length-indexed count. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (c C : ℝ) (N : ℕ), 0 < c ∧ 0 < C ∧ 0 < N ∧\n    ∀ n : ℕ, N ≤ n →\n      c * (n : ℝ) ^ 3 ≤ (Franklin1324321.count n : ℝ) ∧\n        (Franklin1324321.count n : ℝ) ≤ C * (n : ℝ) ^ 3\n",
+    "state": "preparing",
+    "target_digest": "d770caac613f8b589a4697fcb4e1ec05aa84bc62363a88d9e620cb08ce696fec"
+  },
+  "target_id": "proposition"
+}
